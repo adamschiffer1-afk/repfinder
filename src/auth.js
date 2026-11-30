@@ -12,6 +12,10 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     Discord({
       clientId: process.env.DISCORD_CLIENT_ID,
       clientSecret: process.env.DISCORD_CLIENT_SECRET,
+      // Discord now sends an "iss" parameter on the login callback. Without the real
+      // issuer Auth.js compares it to its placeholder (https://authjs.dev) and every
+      // Discord login fails with error=Configuration.
+      issuer: "https://discord.com",
     }),
   ],
   callbacks: {
