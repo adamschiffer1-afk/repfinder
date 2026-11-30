@@ -6,6 +6,7 @@ import styles from '@/styles/AgentModal.module.css';
 import { convertLink, SUPPORTED_AGENTS } from '@/utils/converter';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { getVisitorId } from '@/lib/visitorId';
+import { trackWorkerLink } from '@/utils/workerTracking';
 import { faTimes } from '@fortawesome/free-solid-svg-icons';
 
 export default function AgentModal({ isOpen, product, onClose }) {
@@ -43,6 +44,7 @@ export default function AgentModal({ isOpen, product, onClose }) {
   const handleOpenAgent = () => {
     const link = convertLink(product.link, selectedAgent);
     window.open(link, '_blank');
+    trackWorkerLink('open', { productId: product._id, productName: product.name, sourceLink: product.link, agent: selectedAgent, agentLink: link });
     
     const visitorId = getVisitorId();
     

@@ -8,6 +8,7 @@ import {
   faBoxOpen,
   faChartLine,
   faUsers,
+  faUserTie,
   faGear,
   faArrowRightFromBracket,
 } from '@fortawesome/free-solid-svg-icons';
@@ -18,6 +19,7 @@ const NAV = [
   { href: '/admin-99x-hsd/products',  label: 'Produkty',    icon: faBoxOpen },
   { href: '/admin-99x-hsd/stats',     label: 'Statystyki',  icon: faChartLine },
   { href: '/admin-99x-hsd/users',     label: 'Użytkownicy', icon: faUsers },
+  { href: '/admin-99x-hsd/workers',   label: 'Pracownicy',  icon: faUserTie },
   { href: '/admin-99x-hsd/settings',  label: 'Ustawienia',  icon: faGear },
 ];
 

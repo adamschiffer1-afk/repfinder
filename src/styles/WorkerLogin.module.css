@@ -1,0 +1,79 @@
+.page {
+  min-height: calc(100vh - 160px);
+  display: grid;
+  place-items: center;
+  padding: 48px 16px;
+}
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  padding: 32px 28px;
+  border-radius: 16px;
+  background: #111113;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+
+.logo { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #71717a; }
+.title { font-size: 24px; font-weight: 700; color: #ededef; margin: 6px 0 12px; letter-spacing: -0.02em; }
+.text { font-size: 14px; line-height: 1.55; color: #a1a1aa; margin: 0 0 22px; }
+
+.discordBtn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; height: 46px; border: 0; border-radius: 10px;
+  background: #5865f2; color: #fff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+  transition: background 0.15s ease;
+}
+.discordBtn:hover { background: #4752c4; }
+.discordBtn svg { font-size: 18px; }
+
+.user { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; background: #17171a; text-align: left; margin-bottom: 14px; }
+.avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+.userLabel { font-size: 12px; color: #71717a; }
+.userName { font-size: 15px; font-weight: 600; color: #ededef; }
+
+.status { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 10px; font-size: 13px; line-height: 1.5; text-align: left; margin-bottom: 18px; }
+.status svg { margin-top: 2px; flex: none; }
+.ok { background: rgba(52, 211, 153, 0.1); color: #34d399; }
+.warn { background: rgba(251, 191, 36, 0.1); color: #fbbf24; }
+
+.actions { display: flex; gap: 8px; }
+.primaryBtn, .ghostBtn {
+  flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px;
+  border-radius: 10px; font: inherit; font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer;
+}
+.primaryBtn { background: #ededef; color: #0a0a0a; border: 0; }
+.primaryBtn:hover { background: #fff; }
+.ghostBtn { background: transparent; color: #a1a1aa; border: 1px solid rgba(255, 255, 255, 0.12); }
+.ghostBtn:hover { color: #ededef; }
+
+@media (max-width: 420px) {
+  .card { padding: 26px 18px; }
+  .actions { flex-direction: column; }
+}
+
+/* Step 1: what the person wants to do */
+.question { font-size: 15px; font-weight: 600; color: #ededef; margin: 4px 0 12px; text-align: left; }
+.roles { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.role {
+  display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; text-align: left;
+  border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.1); background: #17171a; color: #d4d4d8;
+  font: inherit; font-size: 14px; line-height: 1.35; cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease;
+}
+.role:hover { border-color: rgba(255, 255, 255, 0.22); }
+.roleActive { border-color: #5865f2; background: rgba(88, 101, 242, 0.12); color: #ededef; }
+.roleNum {
+  width: 26px; height: 26px; flex: none; display: grid; place-items: center; border-radius: 50%;
+  background: #27272a; color: #a1a1aa; font-size: 12px; font-weight: 600;
+}
+.roleActive .roleNum { background: #5865f2; color: #fff; }
+.note { font-size: 12px; line-height: 1.5; color: #71717a; margin: 0 0 18px; text-align: left; }
+.error { font-size: 13px; color: #f87171; margin: 0 0 12px; text-align: left; }
+.discordBtn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.chosen { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.08); text-align: left; margin-bottom: 12px; }
+.chosenLabel { width: 100%; font-size: 12px; color: #71717a; }
+.chosenValue { flex: 1; font-size: 14px; color: #ededef; font-weight: 500; }
+.changeBtn { border: 0; background: none; padding: 0; color: #a1a1aa; font: inherit; font-size: 12px; text-decoration: underline; cursor: pointer; }
+.changeBtn:hover { color: #ededef; }

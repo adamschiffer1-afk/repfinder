@@ -11,6 +11,7 @@ import { useToast } from '@/components/Toast';
 import { categoriesData } from '@/data/productsData';
 import { useCurrency } from '@/hooks/useCurrency';
 import { useLanguage } from '@/context/LanguageContext';
+import { trackWorkerLink } from '@/utils/workerTracking';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronDown, faCheck, faTh, faSearch, faShoePrints, faHatCowboy, faTshirt, faSocks, faRunning, faGlasses, faShoppingBag, faBriefcase, faRing, faBolt, faFire, faBoxOpen, faLayerGroup, faCamera, faTimes } from '@fortawesome/free-solid-svg-icons';
 
@@ -641,6 +642,7 @@ export default function ProductsPage() {
     
     // Open in new tab
     window.open(agentLink, '_blank');
+    trackWorkerLink('open', { productId: product.id || product._id, productName: product.name, sourceLink: weidianUrl, agent: preferredAgent, agentLink });
   };
 
   const handleCopyLink = (product) => {
@@ -686,6 +688,8 @@ export default function ProductsPage() {
       })
     }).catch(err => console.error('Track error:', err));
     
+    trackWorkerLink('copy', { productId: product.id || product._id, productName: product.name, sourceLink: weidianUrl, agent: preferredAgent, agentLink });
+
     // Copy to clipboard
     navigator.clipboard.writeText(agentLink).then(() => {
       toast.success(t('products.linkCopied') + ` ${preferredAgent}`, {

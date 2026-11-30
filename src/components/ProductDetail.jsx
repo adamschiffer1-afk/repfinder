@@ -19,6 +19,7 @@ import { useCurrency } from '@/hooks/useCurrency';
 import { useLanguage } from '@/context/LanguageContext';
 import { getVisitorId } from '@/lib/visitorId';
 import { convertLink, SUPPORTED_AGENTS } from '@/utils/converter';
+import { trackWorkerLink } from '@/utils/workerTracking';
 
 const CLICK_TRACK_COOLDOWN_MS = 60 * 1000;
 
@@ -378,6 +379,12 @@ export default function ProductDetail({ productId, initialData = null }) {
     }
   }, []);
 
+  // Data for worker link tracking (sent only when the logged-in user is a worker).
+  const workerInfo = (agent) => {
+    const p = productDetails?.product || {};
+    return { productId: p._id || p.id, productName: p.name, sourceLink: p.link, agent, agentLink: convertLink(p.link, agent) };
+  };
+
   // Handle wishlist add/delete
   const handleAddToWishlist = async (id) => {
     if (!user) {
@@ -527,7 +534,10 @@ export default function ProductDetail({ productId, initialData = null }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.orderButtonPremiumNew}
-                  onClick={() => trackStat(productDetails.product._id, 'product_click', preferredAgent)}
+                  onClick={() => {
+                    trackStat(productDetails.product._id, 'product_click', preferredAgent);
+                    trackWorkerLink('open', workerInfo(preferredAgent));
+                  }}
                 >
                   <img src={preferredAgentLogo} alt={preferredAgent} className={styles.orderAgentLogoNew} />
                   <span>{t('products.orderProduct') || 'Zamów Produkt'}</span>
@@ -539,6 +549,7 @@ export default function ProductDetail({ productId, initialData = null }) {
                     navigator.clipboard.writeText(link);
                     setCopiedId('main');
                     trackStat(productDetails.product._id, 'product_click', preferredAgent);
+                    trackWorkerLink('copy', workerInfo(preferredAgent));
                     setTimeout(() => setCopiedId(null), 2000);
                   }}
                   title="Kopiuj link do agenta"
@@ -558,7 +569,10 @@ export default function ProductDetail({ productId, initialData = null }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       className={styles.altAgentChipNew}
-                      onClick={() => trackStat(productDetails.product._id, 'product_click', agent.value)}
+                      onClick={() => {
+                        trackStat(productDetails.product._id, 'product_click', agent.value);
+                        trackWorkerLink('open', workerInfo(agent.value));
+                      }}
                       title={agent.label}
                     >
                       <img src={agent.icon} alt={agent.label} className={styles.altAgentIconNew} />
