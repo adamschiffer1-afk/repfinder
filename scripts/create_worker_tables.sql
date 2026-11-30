@@ -44,3 +44,7 @@ create table if not exists worker_requests (
 );
 alter table workers add column if not exists role text;
 alter table worker_requests enable row level security;
+
+-- Step 3: several roles can be picked; role holds a comma-separated list ("clients,links"),
+-- validated by the server (src/lib/workerRoles.js).
+alter table worker_requests drop constraint if exists worker_requests_role_check;

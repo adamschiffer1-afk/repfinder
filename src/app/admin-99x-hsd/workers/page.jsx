@@ -6,7 +6,7 @@ import {
   faChevronDown, faChevronRight, faTrash, faPause, faPlay, faCheck,
 } from '@fortawesome/free-solid-svg-icons';
 import styles from '@/styles/AdminWorkers.module.css';
-import { roleLabel } from '@/lib/workerRoles';
+import { roleLabels } from '@/lib/workerRoles';
 
 const PERIODS = [
   { value: '1', label: 'Dziś' },
@@ -32,7 +32,7 @@ alter table workers enable row level security;
 alter table worker_link_events enable row level security;
 create table if not exists worker_requests (
   discord_id text primary key,
-  role text not null check (role in ('clients', 'kakobuy', 'links')),
+  role text not null,
   name text, image text,
   created_at timestamptz not null default now(), updated_at timestamptz not null default now()
 );
@@ -187,7 +187,7 @@ export default function WorkersPage() {
                     {u.image ? <img src={u.image} alt="" className={styles.avatar} /> : <span className={styles.avatarFallback}>{(u.name || '?')[0]}</span>}
                     <div className={styles.requestInfo}>
                       <div className={styles.name}>{u.name || 'bez nazwy'} <span className={styles.muted}>· {u.discord_id}</span></div>
-                      <div className={styles.roleTag}>{roleLabel(u.role) || 'nie wybrano'}</div>
+                      <RoleTags value={u.role} />
                     </div>
                     <span className={styles.muted}>{fmt(u.updated_at)}</span>
                     <button className={styles.btnPrimary} disabled={busy} onClick={() => addWorker(u.discord_id)}>
@@ -238,7 +238,7 @@ export default function WorkersPage() {
                               <div>
                                 <div className={styles.name}>{w.name || 'bez nazwy'}</div>
                                 <div className={styles.muted}>{w.discord_id}</div>
-                                {w.role && <div className={styles.roleTag}>{roleLabel(w.role)}</div>}
+                                <RoleTags value={w.role} />
                               </div>
                             </div>
                           </td>
@@ -280,6 +280,12 @@ export default function WorkersPage() {
       {loading && !data && !needsSetup && <div className={styles.loading}><div className={styles.spinner} /> Ładowanie…</div>}
     </div>
   );
+}
+
+function RoleTags({ value }) {
+  const labels = roleLabels(value);
+  if (!labels.length) return null;
+  return <div className={styles.roleTags}>{labels.map(l => <span key={l} className={styles.roleTag}>{l}</span>)}</div>;
 }
 
 function Stat({ label, value, icon }) {

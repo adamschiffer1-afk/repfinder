@@ -120,3 +120,4 @@
   .request { flex-wrap: wrap; }
   .manualRow { grid-template-columns: 1fr; }
 }
+.roleTags { display: flex; flex-wrap: wrap; gap: 4px; }

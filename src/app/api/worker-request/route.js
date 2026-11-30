@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { auth } from '@/auth';
 import { supabaseAdmin } from '@/lib/supabase';
 import { activeWorkerIds } from '@/lib/workers';
-import { isWorkerRole } from '@/lib/workerRoles';
+import { joinRoles } from '@/lib/workerRoles';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -24,12 +24,13 @@ export async function GET() {
   return NextResponse.json({ request: data || null, worker: ids.has(id) });
 }
 
-/** POST { role } → save / update what this person wants to do. */
+/** POST { roles: [...] } (or { role }) → save / update what this person wants to do. */
 export async function POST(req) {
   const session = await discordSession();
   if (!session) return NextResponse.json({ error: 'Zaloguj się przez Discorda' }, { status: 401 });
-  const { role } = await req.json().catch(() => ({}));
-  if (!isWorkerRole(role)) return NextResponse.json({ error: 'Wybierz, czym chcesz się zajmować' }, { status: 400 });
+  const body = await req.json().catch(() => ({}));
+  const role = joinRoles(body.roles ?? body.role);
+  if (!role) return NextResponse.json({ error: 'Zaznacz, czym chcesz się zajmować' }, { status: 400 });
   const { error } = await supabaseAdmin.from('worker_requests').upsert({
     discord_id: String(session.user.discordId),
     role,

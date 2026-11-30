@@ -5,10 +5,10 @@ import { signIn, signOut, useSession } from 'next-auth/react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faDiscord } from '@fortawesome/free-brands-svg-icons';
 import { faCircleCheck, faClock, faArrowRightFromBracket, faBoxOpen, faCheck } from '@fortawesome/free-solid-svg-icons';
-import { WORKER_ROLES, roleLabel } from '@/lib/workerRoles';
+import { WORKER_ROLES, joinRoles, parseRoles, roleLabels } from '@/lib/workerRoles';
 import styles from '@/styles/WorkerLogin.module.css';
 
-const ROLE_KEY = 'workerRoleChoice'; // remembered across the Discord login redirect
+const ROLE_KEY = 'workerRoleChoice'; // remembered across the Discord login redirect ("clients,links")
 
 const readChoice = () => { try { return localStorage.getItem(ROLE_KEY) || ''; } catch { return ''; } };
 const saveChoice = (v) => { try { v ? localStorage.setItem(ROLE_KEY, v) : localStorage.removeItem(ROLE_KEY); } catch {} };
@@ -20,13 +20,16 @@ const saveChoice = (v) => { try { v ? localStorage.setItem(ROLE_KEY, v) : localS
  */
 export default function WorkerLogin() {
   const { data: session, status } = useSession();
-  const [role, setRole] = useState('');
+  const [roles, setRoles] = useState([]);       // several can be picked
   const [info, setInfo] = useState(null);        // { request, worker } from the server
   const [editing, setEditing] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
 
-  useEffect(() => { setRole(readChoice()); }, []);
+  useEffect(() => { setRoles(parseRoles(readChoice())); }, []);
+
+  const toggleRole = (value) => setRoles(list =>
+    parseRoles(list.includes(value) ? list.filter(v => v !== value) : [...list, value]));
 
   const refresh = useCallback(async () => {
     const res = await fetch('/api/worker-request', { cache: 'no-store' });
@@ -35,12 +38,12 @@ export default function WorkerLogin() {
     return data;
   }, []);
 
-  const submit = useCallback(async (value) => {
+  const submit = useCallback(async (list) => {
     setSaving(true);
     setError('');
     try {
       const res = await fetch('/api/worker-request', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ role: value }),
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ roles: parseRoles(list) }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || 'Nie udało się zapisać');
@@ -60,31 +63,32 @@ export default function WorkerLogin() {
     fetch('/api/auth/save-user', { method: 'POST' }).catch(() => {});
     refresh().then(data => {
       const pending = readChoice();
-      if (pending && pending !== data?.request?.role) submit(pending);
+      if (pending && joinRoles(pending) !== joinRoles(data?.request?.role)) submit(parseRoles(pending));
     }).catch(() => setInfo({ request: null, worker: false }));
   }, [status, session?.user?.discordId, refresh, submit]);
 
   const goToLogin = () => {
-    saveChoice(role);
+    saveChoice(joinRoles(roles));
     signIn('discord', { callbackUrl: '/pracownik' });
   };
 
   const roleForm = (buttonLabel, onSubmit, withDiscord) => (
     <>
       <p className={styles.question}>Czym chcesz się zajmować?</p>
-      <div className={styles.roles} role="radiogroup" aria-label="Czym chcesz się zajmować?">
+      <p className={styles.subQuestion}>Możesz zaznaczyć kilka.</p>
+      <div className={styles.roles} role="group" aria-label="Czym chcesz się zajmować?">
         {WORKER_ROLES.map((r, i) => (
-          <button key={r.value} type="button" role="radio" aria-checked={role === r.value}
-            className={`${styles.role} ${role === r.value ? styles.roleActive : ''}`}
-            onClick={() => setRole(r.value)}>
-            <span className={styles.roleNum}>{role === r.value ? <FontAwesomeIcon icon={faCheck} /> : i + 1}</span>
+          <button key={r.value} type="button" role="checkbox" aria-checked={roles.includes(r.value)}
+            className={`${styles.role} ${roles.includes(r.value) ? styles.roleActive : ''}`}
+            onClick={() => toggleRole(r.value)}>
+            <span className={styles.roleNum}>{roles.includes(r.value) ? <FontAwesomeIcon icon={faCheck} /> : i + 1}</span>
             <span>{r.label}</span>
           </button>
         ))}
       </div>
       <p className={styles.note}>Zarobki zostaną przekazane na DM na Discordzie.</p>
       {error && <p className={styles.error}>{error}</p>}
-      <button className={styles.discordBtn} disabled={!role || saving} onClick={onSubmit}>
+      <button className={styles.discordBtn} disabled={!roles.length || saving} onClick={onSubmit}>
         {withDiscord && <FontAwesomeIcon icon={faDiscord} />} {saving ? 'Zapisywanie…' : buttonLabel}
       </button>
     </>
@@ -126,14 +130,16 @@ export default function WorkerLogin() {
             </div>
 
             {!info ? <p className={styles.text}>Sprawdzanie konta…</p>
-              : (!info.request || editing) ? roleForm('Zapisz', () => submit(role), false)
+              : (!info.request || editing) ? roleForm('Zapisz', () => submit(roles), false)
               : (
                 <>
                   <div className={styles.chosen}>
-                    <span className={styles.chosenLabel}>Wybrane zajęcie</span>
-                    <span className={styles.chosenValue}>{roleLabel(info.request.role)}</span>
+                    <span className={styles.chosenLabel}>{roleLabels(info.request.role).length > 1 ? 'Wybrane zajęcia' : 'Wybrane zajęcie'}</span>
+                    <ul className={styles.chosenList}>
+                      {roleLabels(info.request.role).map(l => <li key={l}>{l}</li>)}
+                    </ul>
                     {!info.worker && (
-                      <button className={styles.changeBtn} onClick={() => { setRole(info.request.role); setEditing(true); }}>Zmień</button>
+                      <button className={styles.changeBtn} onClick={() => { setRoles(parseRoles(info.request.role)); setEditing(true); }}>Zmień</button>
                     )}
                   </div>
                   {info.worker ? (
