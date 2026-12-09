@@ -85,7 +85,7 @@ export async function GET(request) {
         if (i > 0) await sleep(200); // Rate limiting
         
         const data = await scrapeProduct(itemId);
-        const link = `https://www.kakobuy.com/item/details?url=${encodeURIComponent(`https://weidian.com/item.html?itemID=${itemId}`)}&affcode=${AFFILIATE_CODE}`;
+        const link = `https://item2.kakobuy.com/item/details?url=${encodeURIComponent(`https://weidian.com/item.html?itemID=${itemId}`)}&affcode=${AFFILIATE_CODE}`;
         
         const existing = await Product.findOne({ link: new RegExp(`itemID(?:%3D|=)${itemId}`, 'i') });
         

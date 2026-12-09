@@ -108,7 +108,7 @@ export async function POST(req) {
               image: val.img.startsWith('http') ? `${val.img}?w=400&h=400` : `https:${val.img}?w=400&h=400`,
               category: adjustedCategory,
               batch: 'best',
-              link: `https://www.kakobuy.com/item/details?url=${encodeURIComponent(weidianUrl)}&affcode=${AFFILIATE_CODE}`
+              link: `https://item2.kakobuy.com/item/details?url=${encodeURIComponent(weidianUrl)}&affcode=${AFFILIATE_CODE}`
             });
           }
         }
@@ -122,7 +122,7 @@ export async function POST(req) {
         image: itemInfo.item_head.startsWith('http') ? `${itemInfo.item_head}?w=400&h=400` : `https:${itemInfo.item_head}?w=400&h=400`,
         category: detectCategory(finalName),
         batch: 'best',
-        link: `https://www.kakobuy.com/item/details?url=${encodeURIComponent(weidianUrl)}&affcode=${AFFILIATE_CODE}`
+        link: `https://item2.kakobuy.com/item/details?url=${encodeURIComponent(weidianUrl)}&affcode=${AFFILIATE_CODE}`
       });
     }
 

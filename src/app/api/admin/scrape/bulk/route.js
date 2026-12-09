@@ -81,7 +81,7 @@ function getWeidianUrl(itemId) {
 }
 
 function getAffiliateLink(weidianUrl) {
-  return `https://www.kakobuy.com/item/details?url=${encodeURIComponent(weidianUrl)}&affcode=${AFFILIATE_CODE}`;
+  return `https://item2.kakobuy.com/item/details?url=${encodeURIComponent(weidianUrl)}&affcode=${AFFILIATE_CODE}`;
 }
 
 function normalizeBulkInput(input) {

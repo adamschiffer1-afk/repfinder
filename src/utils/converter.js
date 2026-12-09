@@ -48,7 +48,7 @@ export function convertLink(originalUrl, target) {
         case 'ossbuy':
             return `https://www.ossbuy.com/product-detail?url=${encodeURIComponent(cleanUrl)}&spider_token=4572`;
         case 'kakobuy': 
-            return `https://www.kakobuy.com/item/details?url=${encodeURIComponent(cleanUrl)}`;
+            return `https://item2.kakobuy.com/item/details?url=${encodeURIComponent(cleanUrl)}`;
         case 'usfans': 
             return `https://www.usfans.com/product/3/${itemId}`;
         case 'allchinabuy': 

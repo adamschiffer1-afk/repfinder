@@ -235,13 +235,13 @@ function buildConvertedResult(analysis, target) {
             return { url: `https://www.ossbuy.com/product-detail?url=${encodeURIComponent(originalUrl)}&spider_token=4572` };
         }
         if (target === 'kakobuy' && originalUrl.startsWith('http')) {
-            return { url: `https://www.kakobuy.com/item/details?url=${encodeURIComponent(originalUrl)}` };
+            return { url: `https://item2.kakobuy.com/item/details?url=${encodeURIComponent(originalUrl)}` };
         }
         return { url: '' };
     }
     switch (target) {
         case 'ossbuy': return { url: `https://www.ossbuy.com/product-detail?url=${encodeURIComponent(buildWeidianUrl(itemId))}&spider_token=4572` };
-        case 'kakobuy': return { url: `https://www.kakobuy.com/item/details?url=${encodeURIComponent(buildWeidianUrl(itemId))}` };
+        case 'kakobuy': return { url: `https://item2.kakobuy.com/item/details?url=${encodeURIComponent(buildWeidianUrl(itemId))}` };
         case 'usfans': return { url: `https://www.usfans.com/product/3/${itemId}` };
         case 'allchinabuy': return { url: `https://www.acbuy.com/product/?id=${encodeURIComponent(itemId)}&source=WD` };
         case 'litbuy': return { url: `https://litbuy.com/product/weidian/${encodeURIComponent(itemId)}` };

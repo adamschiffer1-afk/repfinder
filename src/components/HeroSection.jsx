@@ -90,7 +90,7 @@ export default function HeroSection() {
     const weidianUrl = weidianMatch ? decodeURIComponent(weidianMatch[1]) : product.link;
     
     const agentUrls = {
-      'KakoBuy': `https://www.kakobuy.com/item/details?url=${encodeURIComponent(weidianUrl)}`,
+      'KakoBuy': `https://item2.kakobuy.com/item/details?url=${encodeURIComponent(weidianUrl)}`,
       'ACBuy': `https://www.allchinabuy.com/en/page/buy?nTag=Home-search&from=search-input&url=${encodeURIComponent(weidianUrl)}`,
       'USFans': `https://www.usfans.com/product/3/${itemId}`,
       'LitBuy': `https://www.litbuy.com/en/page/buy?url=${encodeURIComponent(weidianUrl)}`,
