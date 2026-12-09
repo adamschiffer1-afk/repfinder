@@ -442,3 +442,5 @@
   .badgeSnow .badgeSep,
   .badgeSnow .badgeRest { display: none; }
 }
+/* a little room under the holiday lights hanging from the navbar */
+.badgeSnow { margin-top: 12px; }

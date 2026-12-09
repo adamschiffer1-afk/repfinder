@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import SantaHat from '@/components/seasonal/SantaHat';
+import HolidayLights from '@/components/seasonal/HolidayLights';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -197,6 +198,8 @@ export default function Navbar() {
             </button>
           </div>
         </div>
+
+        <HolidayLights hidden={mobileOpen} />
 
         {/* ── MOBILE MENU ── */}
         {mobileOpen && (
