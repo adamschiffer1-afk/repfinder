@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import SantaHat from '@/components/seasonal/SantaHat';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -99,11 +100,14 @@ export default function Navbar() {
           {/* ── BRAND ── */}
           <div className={styles.navLeft}>
             <Link href="/" className={styles.brand}>
-              <img
-                src="/images/nowelogo.png"
-                alt="RepFinder"
-                className={styles.navLogo}
-              />
+              <span className={styles.logoWrap}>
+                <img
+                  src="/images/nowelogo.png"
+                  alt="RepFinder"
+                  className={styles.navLogo}
+                />
+                <SantaHat className={styles.santaHat} />
+              </span>
               <span className={styles.brandName}>RepFinder</span>
             </Link>
           </div>

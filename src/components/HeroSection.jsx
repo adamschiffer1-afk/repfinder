@@ -6,6 +6,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowRight, faBoxOpen, faShieldAlt } from '@fortawesome/free-solid-svg-icons';
 import { useLanguage } from '@/context/LanguageContext';
 import AgentModal from '@/components/AgentModal';
+import { isChristmasSeason } from '@/lib/seasonal';
 
 const FALLBACK = [
   { _id: 'm1', name: 'Nike Air Force 1',     price: 28, image: null, category: 'shoes',   batch: 'popular' },
@@ -57,6 +58,9 @@ function MarqueeRow({ items, reverse, onCardClick }) {
 
 export default function HeroSection() {
   const { t } = useLanguage();
+  // Holiday greeting in the badge (switches itself off after 6 January)
+  const [xmas, setXmas] = useState(false);
+  useEffect(() => { setXmas(isChristmasSeason()); }, []);
   const router  = useRouter();
   const [products, setProducts]   = useState([]);
   const [preferredAgent, setPreferredAgent] = useState('KakoBuy');
@@ -114,9 +118,14 @@ export default function HeroSection() {
 
           {/* ── LEFT ── */}
           <div className={styles.leftCol}>
-            <div className={`${styles.badge} ${styles.a1}`}>
-              <span className={styles.badgeDot} />
-              <span className={styles.badgeText}>{t('hero.badge')}</span>
+            <div className={`${styles.badge} ${styles.a1} ${xmas ? styles.badgeSnow : ''}`}>
+              {xmas
+                ? <span className={styles.badgeFlake} aria-hidden="true">❄</span>
+                : <span className={styles.badgeDot} />}
+              <span className={styles.badgeText}>
+                {xmas && <>{t('hero.seasonalGreeting')}<span className={styles.badgeSep}>·</span></>}
+                <span className={xmas ? styles.badgeRest : undefined}>{t('hero.badge')}</span>
+              </span>
             </div>
 
             <h1 className={`${styles.mainTitle} ${styles.a2}`}>

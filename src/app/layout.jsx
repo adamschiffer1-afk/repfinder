@@ -7,6 +7,7 @@ import './globals.css';
 import '@/styles/focus.css';
 import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
+import Snowfall from '@/components/seasonal/Snowfall';
 import PageTransition from '@/components/PageTransition';
 import TopLoadingBar from '@/components/TopLoadingBar';
 import UserWidget from '@/components/UserWidget';
@@ -85,6 +86,7 @@ export default async function RootLayout({ children }) {
                     </main>
                   </PageTransition>
                   <Footer />
+                  <Snowfall />
                 </LanguageProvider>
               </ToastProvider>
             </AuthProvider>

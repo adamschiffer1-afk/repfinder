@@ -18,6 +18,7 @@ export const translations = {
     },
     hero: {
       badge: "Najlepsze findsy w sieci",
+      seasonalGreeting: "Wesołych Świąt",
       title: "Twoje centrum linków",
       titleSpan: "od RepFinder",
       titleSuffix: "",
@@ -389,6 +390,7 @@ export const translations = {
     },
     hero: {
       badge: "Best finds on the web",
+      seasonalGreeting: "Merry Christmas",
       title: "Your center for",
       titleSpan: "Links",
       titleSuffix: "by RepFinder",
@@ -706,6 +708,7 @@ export const translations = {
     },
     hero: {
       badge: "网络上的最佳发现",
+      seasonalGreeting: "圣诞快乐",
       title: "你的中心",
       titleSpan: "链接",
       titleSuffix: "来自 RepFinder",
@@ -1019,6 +1022,7 @@ export const translations = {
     },
     hero: {
       badge: "Beste Funde im Netz",
+      seasonalGreeting: "Frohe Weihnachten",
       title: "Dein Zentrum für",
       titleSpan: "Links",
       titleSuffix: "von RepFinder",
@@ -1279,6 +1283,7 @@ export const translations = {
     },
     hero: {
       badge: "Los mejores hallazgos en la red",
+      seasonalGreeting: "Feliz Navidad",
       title: "Tu centro de",
       titleSpan: "Enlaces",
       titleSuffix: "de RepFinder",

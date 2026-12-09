@@ -438,3 +438,19 @@
     display: none;
   }
 }
+
+/* ── holiday: Santa hat on the logo (components/seasonal/SantaHat) ── */
+.logoWrap {
+  position: relative;
+  display: inline-flex;
+}
+.santaHat {
+  position: absolute;
+  top: -11px;
+  left: -8px;
+  width: 25px;
+  height: 19px;
+  transform: rotate(-20deg);
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .45));
+}

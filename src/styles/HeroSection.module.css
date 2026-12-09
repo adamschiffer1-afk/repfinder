@@ -413,3 +413,32 @@
   .mName { font-size: 11px; }
   .mPrice { font-size: 12px; }
 }
+
+/* ── holiday badge: snowflake, greeting and a little snow on top ── */
+.badgeSnow { position: relative; }
+.badgeSnow::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: -5px;
+  height: 9px;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 9' preserveAspectRatio='none'%3E%3Cpath d='M0 7 C4 2 9 1 14 4 C18 6 21 1 27 2 C33 3 34 7 40 5 C46 3 49 0 56 2 C62 4 64 7 70 5 C76 3 80 1 86 3 C92 5 95 7 101 4 C106 2 111 1 116 4 C118 5 119 6 120 7 L120 9 L0 9 Z' fill='%23f4f6f8'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .35));
+}
+.badgeFlake {
+  font-size: 11px;
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 0 6px rgba(255, 255, 255, .7);
+}
+.badgeSep {
+  margin: 0 6px;
+  opacity: .45;
+}
+/* phones: the greeting alone, so the badge stays on one line */
+@media (max-width: 520px) {
+  .badgeSnow .badgeSep,
+  .badgeSnow .badgeRest { display: none; }
+}
